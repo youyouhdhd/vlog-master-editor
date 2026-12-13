@@ -1,9 +1,10 @@
 # Vlog 剪辑大师 · v1.4
 
-文档版本　v1.1  
+文档版本　v1.2  
 初版时间　2026-12-13 23:27:23（UTC+08:00，Asia/Shanghai）  
-最后更新时间　2026-12-13 23:32:54（UTC+08:00，Asia/Shanghai）  
-版本修改记录　v1.1　使用虚构案例，补充仓库数据隔离说明。  
+最后更新时间　2026-12-13 23:48:11（UTC+08:00，Asia/Shanghai）  
+版本修改记录　v1.2　按正式仓库名更新克隆命令和安装目录。  
+v1.1　使用虚构案例，补充仓库数据隔离说明。  
 v1.0　随技能 v1.4 发布，说明软件依赖、安装、案例及复选流程。
 
 **把你最想留下的镜头交给 Codex，再逐版核对它们在成片中怎么出现。** 这套技能适合旅行、家庭纪念、音乐混剪和生活记录。随附的素材选片室在本机运行，可以独立使用。
@@ -27,8 +28,8 @@ v1.0　随技能 v1.4 发布，说明软件依赖、安装、案例及复选流�
 在已登录该仓库账号的电脑上下载并解压源码，或用下列命令。没有 GitHub CLI 时可在仓库页面下载 ZIP，进入解压后的仓库根目录，从第二个代码块开始。
 
 ~~~powershell
-gh repo clone youyouhdhd/vlog-master-editor-clean
-Set-Location vlog-master-editor-clean
+gh repo clone youyouhdhd/vlog-master-editor
+Set-Location vlog-master-editor
 ~~~
 
 以下 PowerShell 命令适合首次安装，只复制含 SKILL.md 的内层文件夹。已有版本时先检查是否为目录联接，并把原目录备份到技能搜索路径之外，避免两个同名版本同时加载。
