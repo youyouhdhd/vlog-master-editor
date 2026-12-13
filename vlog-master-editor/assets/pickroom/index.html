@@ -1,0 +1,601 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>素材选片室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111416;color:#f2f1eb;font:14px/1.5 "Microsoft YaHei",sans-serif;--gold:#e9c795;--line:#363b3f;--mint:#92debb}button,input,select,textarea{font:inherit;color:inherit;background:#22272b;border:1px solid #3a4044;border-radius:7px;padding:7px 11px;outline-offset:3px}button,select{cursor:pointer}button:hover,select:hover{border-color:#aeb6bc;background:#333b40}button:disabled{opacity:.38;cursor:default}button.on,.gold{background:var(--gold);color:#191714;border-color:var(--gold)}.gold:hover{background:#ffdfb2}header,.line,.actions,.info,.tags,.split{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:22px 3vw 17px;gap:16px}h1,h2,p{margin:0}h1{font:600 26px STSong,serif;letter-spacing:2px}.brand{width:42px;height:42px;background:radial-gradient(circle at 65% 33%,#f6996b 0 15%,transparent 16%),linear-gradient(150deg,#f5e6c9 52%,#354e54 53%);border-radius:50%}.grow{flex:1}.dim,small,.details{color:#abb3b7;font-size:12px}.good{color:var(--mint)}.warn{color:#ffad99}#rail{height:3px;background:#30363a}#progress{background:var(--mint);height:100%}nav{padding:12px 3vw;background:#191d20;border-bottom:1px solid var(--line)}nav .line+.line{margin-top:10px}#search{min-width:210px;flex:1}#filters select{max-width:158px;font-size:13px}#tools{position:sticky;top:0;z-index:4;background:#111416f7;padding:12px 3vw;border-bottom:1px solid var(--line)}.actions{padding-top:10px}.actions[hidden]{display:none}.actions b{color:var(--gold)}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--width,270px)),1fr));gap:16px;padding:17px 3vw 90px}article{background:#1d2225;border:1px solid #32383c;border-radius:10px;overflow:hidden;min-width:0;content-visibility:auto;contain-intrinsic-size:auto 342px}article.sel{outline:2px solid var(--gold)}.photo{aspect-ratio:1.58;position:relative;background:#080a0b;cursor:zoom-in}.photo img{width:100%;height:100%;object-fit:contain;display:block}.badge,.check,.time{position:absolute;top:9px;left:9px;background:#090d10ce;border-radius:5px;padding:3px 7px;font:12px/1.6 Consolas,monospace}.check{width:25px;height:25px;cursor:pointer;accent-color:#efc184;margin:0}.badge{left:auto;right:10px}.time{top:auto;bottom:9px;left:10px}.details{padding:11px 13px}.info{justify-content:space-between;gap:4px}.info strong{color:#f4f2e9;font-size:15px}.ai{color:var(--gold)}.description{color:#d2d8d8;margin:7px 0;line-height:1.55;min-height:38px;overflow-wrap:anywhere}.stars{display:flex;align-items:center;gap:2px}.stars button{background:none;border:0;padding:0 2px;font-size:21px;color:#545f64}.stars button.lit,.stars button:hover{color:var(--gold)}.tags{gap:5px;margin-top:8px}.tags button{flex:1;white-space:nowrap;padding:5px 4px;font-size:12px}.tags .yes,.yes{color:#93e3c1;background:#193f34}.tags .no,.no{background:#532f2f;color:#ffb9ab}.maybe{color:#f2ce93;background:#473b27}.note{color:var(--mint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:5px}dialog{background:#1b2023;color:inherit;border:1px solid #465054;border-radius:14px;padding:20px;max-width:96vw}dialog::backdrop{background:#030505dc}#viewer{width:95vw;height:92vh}#viewer[open]{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}#stage{background:#080a0b;min-height:0;overflow:auto;display:grid;place-items:center}#stage img,#stage video{width:100%;height:100%;min-height:0;object-fit:contain;max-height:calc(92vh - 44px)}#stage img{cursor:zoom-in}#stage img.zoom{max-height:none;width:auto;height:auto;cursor:zoom-out}aside{overflow:auto;overflow-wrap:anywhere}aside>*{margin-bottom:14px}textarea{width:100%;resize:vertical;min-height:104px}a{color:var(--gold)}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;background:#eee4d1;color:#101314;z-index:6}#msg:empty{display:none}#batch{width:450px}#batch>*{margin:10px 0}#save{max-width:280px}#counter{font-size:15px}#empty{text-align:center;margin:35px}input[type=range]{accent-color:var(--gold);width:85px;padding:0}#legend{font-size:12px;color:#b9c1c3;padding:3px 0}summary{cursor:pointer}#filters{gap:6px}@media(max-width:800px){#viewer[open]{display:flex;flex-direction:column;overflow:auto}#stage{min-height:40vh;max-height:50vh}aside{overflow:visible}header{gap:9px}#tools{position:relative}#grid{gap:10px}#legend{display:none}}
+ .photo .hoverclip{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080a0b;pointer-events:none} .paired{color:#b2ebd2;border:1px solid #52987977;background:#102d26ed}#stage.duo{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:3px}#stage.duo figure{margin:0;display:grid;width:100%;height:100%;grid-template-rows:1fr 34px;overflow:hidden}#stage.duo figcaption{text-align:center;color:var(--gold);font-size:13px}#stage.duo img{cursor:default}#stage.duo figure video,#stage.duo figure img{max-height:100%;min-width:0}#liveTools{align-items:center;gap:9px}#liveTools a{font-size:13px}#pairname{font-size:12px;color:#a2ceb9} @media(max-width:850px){#stage.duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr}} .use{font-size:12px;font-weight:600;line-height:1.65;padding:2px 7px;border-radius:5px;display:inline-block;background:#3d3526;color:#f1ce92}.used{color:#a2e4c2;background:#193f34}.other{background:#303639;color:#c3cccf}.want{background:#223d42;color:#abedee;border-color:#437175}.want.chosen{background:#81e1ce;color:#0a282a;font-weight:600}.usage{margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:4px}.usage button{padding:4px 10px;font-size:13px}.description{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.times{font-size:13px;color:#a4e6c8;line-height:1.8;font-variant-numeric:tabular-nums}#tabs button{padding:6px 10px}#tabs button[data-tab="想加入"]:not(.on){border-color:#528d84;color:#a3e8d7}article:has(.chosen){border-color:#77cbb6}#save{font-size:12px}#viewer .usage{margin-top:12px}#viewer .description{white-space:normal}
+
+[hidden]{display:none!important}body{font-size:14px}#phases{display:flex;background:#0e1214;border:1px solid #43494b;border-radius:10px;padding:4px;gap:3px}
+#phases button{border:0;background:transparent;color:#b2b9b9;padding:10px 18px;font-size:15px;font-weight:600}#phases .on{background:#f0d1a2;color:#191f20}#phases span{font:12px Consolas;margin-right:7px;opacity:.72}
+header{gap:14px;padding:18px 3vw}h1{font-size:23px}#rail{height:1px}#progress{background:#8e8067}
+#instruction{color:#bcc7c9;font-size:13px;margin:0 0 11px}#instruction strong{color:#efcc95}
+select{max-width:100%}.setting{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;color:#c2cbcd;font-size:12px}
+.setting select{padding:5px 8px;min-width:108px;max-width:66%}.setting .custom{color:#f1cf9b;border-color:#9b8157}.setting .chosen{color:#a3f1d4;background:#184334;border-color:#35705b}
+.info .ai{color:#b3babb}.metaLine{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:9px 0;min-height:25px}
+.marked{border-color:#58ae94}.starText{color:#edc790;font-size:13px}.kind{color:#c2cdcf}
+.badge{font-family:Consolas,"Microsoft YaHei"}.actions{gap:7px}.actions button{padding:6px 10px}
+#grid{padding-top:13px;gap:14px}article{contain-intrinsic-size:auto 378px}.note{padding:6px 0 1px;margin-top:5px;border-top:1px solid #333b3c;white-space:nowrap}
+#viewer .note{white-space:normal}.details{padding:10px 13px 12px}.details .info{margin-bottom:6px}.editnote{font-size:12px;padding:3px 7px}#choice{padding-bottom:14px;border-bottom:1px solid var(--line)}#actions span{color:var(--mint);font-size:12px}
+#tools{box-shadow:0 4px 12px #0002}#actions select{font-size:13px}#grid .setting button{flex:1;padding:5px}
+@media(max-width:1000px){header{padding:12px 3vw}#phases{order:-1}#phases button{padding:9px 12px}#tools{position:relative}.brand{display:none}#instruction{line-height:1.6}}
+
+:root{color-scheme:dark}body{--gold:#efcb98;--mint:#93e0ca;background:#101416}header{gap:12px}h1{font:600 19px "Microsoft YaHei";letter-spacing:1px}.brand{border-radius:11px;width:34px;height:34px;background:#f2cf98;position:relative}.brand:after{content:"";position:absolute;inset:8px 7px 9px;border:2px solid #143733;border-radius:3px;box-shadow:-3px 3px #143733;transform:rotate(-10deg)}
+#projects{max-width:220px;font-size:15px;font-weight:600}#sections{background:#141a1d;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 3vw;border-bottom:1px solid #343d41}#sections button{border:none;background:none;color:#a8b5b8;padding:12px 17px;border-radius:0;border-bottom:3px solid transparent;font-weight:bold}#sections button.active{border-color:var(--mint);color:var(--mint)}#sections span{font:13px Consolas;margin-left:8px}#instruction{margin-top:8px;font-size:12px}#tabs{gap:6px}#tabs button{padding:5px 10px;font-size:13px}#tabs .on:before{content:"✓ ";font-weight:bold}
+#tagsRow{margin:8px 0}#tagsRow button,.tag{color:#abd8cb;font-size:12px;padding:3px 9px;background:#1f3333;border:1px solid #334947;border-radius:5px}#tagsRow button.on{background:#abd8cb;color:#152929}
+#filters select{max-width:145px}#filters{margin-top:10px}#combine{font-size:12px;color:var(--gold)}.filename{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font:12px/1.8 Consolas,"Microsoft YaHei";color:#abb7bc}.info strong{max-width:76%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#grid{align-items:start}#grid.music{grid-template-columns:repeat(auto-fill,minmax(min(100%,365px),1fr))}.music article{contain-intrinsic-size:auto 330px}.trackart{background:linear-gradient(110deg,#173338,#202b32);display:flex;flex-direction:column;justify-content:center;padding:34px 16px 13px;aspect-ratio:auto;gap:10px;min-height:145px}.trackart .badge{color:#c2e9de}.trackart strong{font-size:17px;overflow-wrap:anywhere}.wave{display:flex;align-items:center;gap:2px;height:58px}.wave i{flex:1;min-width:1px;background:linear-gradient(#a9f2d4,#5ca5b0);border-radius:1px}.listen{padding:8px 12px 0}audio{width:100%;height:36px}.player{width:90%;max-width:760px;overflow-wrap:anywhere}.player h2{margin-bottom:24px}.player .wave{height:170px;margin-bottom:22px}.other{display:grid;place-items:center;font:600 32px Consolas;color:#b4c2cf}
+.panel{width:610px;max-height:92vh;padding:25px}.panel>*+*{margin-top:15px}.panel h2{font-size:21px}.panel p,.help{color:#bcc5c9;font-size:13px;line-height:1.7}.panel .row{background:#242a2e;padding:15px;border-radius:9px;display:flex;align-items:center;gap:12px}.row>div{flex:1}.row button{white-space:nowrap}.panel input:not([type=checkbox]){max-width:100%}.panel progress{width:100%;accent-color:var(--mint)}#log{max-height:135px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#c4d0cf}#drop{border:1px dashed #71988f;padding:24px 15px;border-radius:10px;background:#162523;text-align:center}#drop .line{justify-content:center;margin:10px 0}#drop.over{border-color:#dbcc9b}#meta details{margin:10px 0;line-height:1.7;color:#b7c6ca;font-size:13px}#meta summary{color:var(--mint)}#meta dl{margin:6px 0;display:grid;grid-template-columns:100px 1fr}dd{margin:0;word-break:break-word}#empty{grid-column:1/-1;padding:30px}#tabs .on{border-color:#ddbf97}.panel a{overflow-wrap:anywhere}.panel input[type=checkbox]{accent-color:var(--mint)}.tag{display:inline-block;margin:5px 4px 0 0}#first,#second{padding:8px 13px}#stats{font-size:13px}#msg{max-width:90vw}button:focus-visible{outline:2px solid var(--mint)}@media(max-width:1120px){header{gap:8px}header .grow{display:none}#phases{order:0}#sections button{padding:10px}#tools{position:relative}}
+#deliverPanel select{max-width:100%}#deliverPanel .line{justify-content:space-between}
+#deliverPanel .result{padding:16px;background:#151b1e;border-radius:9px;border:1px solid #38464a}
+#deliverPanel .result strong{display:block;font-size:18px;color:var(--mint);margin-bottom:6px}
+#deliveryStatus{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#hand{color:var(--mint)}#deliverPanel progress{width:100%}
+#auditState{font-size:13px;color:var(--mint);padding:7px 3vw;background:#192322}
+.auditLine{font-size:12px;color:var(--mint);margin:5px 0}.reviewWarn,#deliveryGap,#auditResult{color:var(--gold)}
+#auditPanel{width:min(740px,94vw)}#auditInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
+#auditInputs label{display:grid;gap:5px;color:#c6d1d2;font-size:13px}#auditInputs :is(input,textarea,select){width:100%;min-width:0}#auditInputs .wide{grid-column:1/-1}
+#auditInputs textarea{height:64px}#filmPreview{width:100%;max-height:34vh}#filmTimes{margin-top:8px}#peerPanel{width:94vw}
+#peers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px}
+#peers img,#peers video{display:block;width:100%;object-fit:contain;height:57vh;background:#101516;margin-bottom:7px}
+#peers p{overflow-wrap:anywhere}#auditResult:empty{display:none}
+@media(max-width:630px){#auditInputs{grid-template-columns:1fr}#peerPanel #peers>* img{height:38vh}}
+</style>
+<header><div class="brand"></div><h1>素材选片室 <small>v1.4</small></h1><select id="projects" aria-label="切换项目"></select><button id="manage">项目管理</button>
+<div class="grow"></div><div id="phases"><button id="first"><span>01</span>素材初筛</button><button id="second"><span>02</span>成片复选</button></div><div class="grow"></div>
+
+<div><b id="stats"></b><br><span class="good" id="save">正在打开…</span></div>
+<button id="undo" disabled>撤销</button><button id="hand">导出素材</button><button id="export">清单与备份</button><button class="gold" id="add">＋ 导入素材</button></header>
+<div id="sections"></div><div id="auditState"></div>
+<nav><div class="line"><div class="line grow" id="tabs"></div><select id="combine" title="标签多选规则"><option value="any">满足任一标签</option><option value="every">同时满足</option></select></div><div class="line" id="tagsRow" hidden></div>
+<div class="line" id="filters"><input id="search" type="search" placeholder="搜索编号、场景、文件名、标签、元数据"><select id="date"></select><select id="cat"></select><select id="scene"></select><select id="orient"></select><select id="mine"></select><select id="extra"></select><select id="typeFilter"></select><button id="reset">重置</button></div><div id="instruction"></div></nav>
+<div id="tools"><div class="line"><b id="counter"></b><button id="all">全选筛选结果</button><button id="none">取消选择</button><button id="flip">反选</button><div class="grow"></div><span class="dim">缩略图</span><input id="size" type="range" min="235" max="520" value="280"><select id="sort"><option>拍摄时间 ↑</option><option selected>我的评分 ↓</option><option>Live 时长 ↓</option><option>按场景</option><option>按编号</option><option>时长 ↓</option></select></div>
+
+<div class="actions" id="actions" hidden><b id="count"></b>
+<select id="rate"></select><select id="manual"></select><select id="request"></select><select id="liveBatch"></select>
+<select id="markUsed"></select><select id="assignRole"></select><button id="pairView">并排对照</button><button id="tagmany">批量标签</button><button id="annotate">批量追加备注</button><span id="eligible"></span></div>
+<details id="legend"><summary>勾选左上角多选，Shift 连选 · 悬停预览 Live，点画面可同屏对照 · 快捷键和规则</summary>
+在大图中用 ← → 翻页，Esc 关闭。初筛用 1–5 评分，0 清分，A 保留，S 待定，D 不保留，R 恢复自动。复选用 A 加入或增加，S 减少，D 移除，R 取消调整。手动去留优先于评分。指定 Live 形式不改变去留，也不自动要求加入。混选时，批量操作只作用于符合条件的素材。全选涵盖全部筛选结果。两阶段共用备注，自动保存到本机，原始初筛快照不变。</details></div>
+<div id="grid"></div><div id="msg"></div>
+<dialog id="viewer"><div id="stage"></div><aside><div class="line"><button id="prev">←</button><span id="index"></span><button id="next">→</button><div class="grow"></div><button id="close">关闭 ×</button></div><div class="line" id="liveTools" style="display:none"><button id="swap">播放 Live</button><button id="compare">同屏对照</button><div id="pairname"></div><a id="still" download>原图 ↓</a><a id="avc" download>H.264 ↓</a><a id="hevc" download>动态原件 ↓</a></div><div id="meta"></div><div id="choice"></div><button id="tagone">编辑标签</button><div class="line"><b>使用备注</b><button id="stamp">插入播放时间</button></div><textarea id="memo" maxlength="4000" placeholder="记录时间点、片段或使用方式"></textarea><div id="ds" class="good"></div><div id="path" class="dim"></div><a id="original" target="_blank">打开原件 ↗</a><p class="dim">← → 翻页　<span id="keys"></span></p></aside></dialog>
+<dialog id="batch"><h2>批量追加备注</h2><p id="hint"></p><textarea id="text" maxlength="1500"></textarea><div class="line"><button id="cancel">取消</button><button id="apply" class="gold">追加到所选素材</button></div></dialog>
+
+<dialog id="projectPanel" class="panel"><div class="line"><h2 class="grow">项目管理</h2><button data-close>关闭</button></div><p>不同项目各自保存素材、标签、评分、备注与复选要求。</p><input id="pname" maxlength="90" placeholder="项目名称" style="width:100%"><div class="line"><button class="gold" id="create">新建项目</button><button id="rename">重命名当前项目</button></div><div id="projectInfo" class="help"></div><div id="projectError" class="warn"></div></dialog>
+<dialog id="importPanel" class="panel"><div class="line"><h2 class="grow">导入素材</h2><button data-close>关闭</button></div><p id="destination"></p><div id="drop"><strong>拖入文件，或从本机选择</strong><div class="line"><button id="filesBtn">选择文件</button><button id="dirBtn">选择整个文件夹</button></div><small>支持多选和全部子目录 · 原文件保留 · 内容相同自动跳过</small></div>
+<input id="files" type="file" multiple hidden><input id="folder" type="file" multiple webkitdirectory hidden>
+<div class="line">导入音频归类为 <select id="role"></select><label><input id="pair" type="checkbox" checked> 同目录同名照片和 MOV / MP4 配对</label></div>
+<p>自动检测照片内嵌的动态视频。关闭同名配对可分别导入。媒体复制到本机项目目录，文件只交给本机服务。无法预览的格式仍保留原件。</p>
+<div id="importCount"></div><progress value="0" max="1" id="progressBar"></progress><div id="log"></div><div class="line"><button class="gold" id="start" disabled>开始导入</button><button id="cancelImport" hidden>完成当前文件后停止</button></div></dialog>
+<dialog id="deliverPanel" class="panel"><div class="line"><h2>导出素材到独立文件夹</h2><button data-close>关闭</button></div>
+<p id="deliveryProject"></p>
+<div class="line"><b>导出范围</b><select id="deliveryRange" aria-label="素材导出范围"></select></div>
+<p id="deliveryRule"></p><p id="deliveryGap"></p>
+<div class="line"><b>未指定形式的 Live</b><select id="autoForm" aria-label="未指定的 Live 形式"><option>静态＋Live</option><option>仅静态照片</option><option>仅 Live 视频</option></select></div>
+<p>单项指定优先。静态照片会去掉内嵌视频，Live 视频导出原始动态文件。配对文件保留原名，内嵌视频沿用照片主文件名。</p>
+<div class="result"><strong id="deliveryCount"></strong><p id="deliveryTypes"></p><p id="deliverySpecial"></p></div>
+<p>每次新建目录，按照片、视频、Live、音频和其他分类。同名文件分目录保留。附带 CSV 和 JSON 清单，包含原始文件名、评分、备注、使用形式及相对路径。</p>
+<div class="line"><span class="dim">位置　素材选片室 / 交付导出</span><button class="gold" id="deliverStart">开始导出</button></div>
+<progress id="deliveryBar" hidden></progress><div id="deliveryStatus" role="status"></div>
+<div class="line" id="deliveryOpen" hidden><button id="copyPath">复制路径</button><button id="reveal">打开导出文件夹 ↗</button></div></dialog>
+<dialog id="exportPanel" class="panel"><div class="line"><h2 class="grow">清单与备份</h2><button id="goHand">导出素材文件 ↗</button><button data-close>关闭</button></div>
+<p id="scope"></p><div class="row"><div><b>CSV · 交给剪辑师的清单</b><p>文件名、原有信息、评分、去留、标签、用片时间、使用形式和备注。仅清单，不含媒体。</p><select id="range"></select></div><button id="csv">导出 CSV</button></div>
+<div class="row"><div><b>JSON · 整个项目记录</b><p>忽略筛选，包含全部素材信息和决定。不含媒体，适合同机恢复，需要原项目文件。</p></div><button id="out">备份 JSON</button></div>
+<div class="row"><div><b>ZIP · 完整项目</b><p>包含原件、Live 配对视频、预览与全部记录。用于迁移电脑。生成到工具的 backups 文件夹。</p></div><button id="archive">生成完整 ZIP</button></div>
+<div class="row"><div><b>从备份恢复</b><p>读取本工具的项目 JSON 或 ZIP，创建独立副本，原项目不变。</p></div><button id="restore">选择备份</button><input type="file" id="restoreFile" hidden accept=".zip,.json"></div>
+<div id="backupStatus" class="good"></div></dialog>
+<dialog class="panel" id="tagPanel"><h2>管理标签</h2><p id="tagInfo"></p><input id="tagText" placeholder="例如：开场，城市，夜景" style="width:100%"><p>用逗号分隔。标签可用于多选筛选，或在搜索框中检索。</p><div class="line"><button id="appendTag" class="gold">添加标签</button><button id="removeTag">移除指定标签</button><button data-close>取消</button></div></dialog>
+<dialog class="panel" id="peerPanel"><div class="line"><h2 class="grow">同组对照</h2><button data-close>关闭</button></div><div id="peers"></div></dialog>
+<dialog class="panel" id="auditPanel"><div class="line"><h2 class="grow" id="auditTitle"></h2><button data-close>关闭</button></div><p id="auditHint"></p>
+<details id="filmDetails" open><summary>对照成片 · 仅在本机播放</summary><p>选择当前版本的可播放文件，再点击区间跳转。按正常速度核对，不凭文件名认定已呈现。</p>
+<input type="file" id="filmFile" accept="video/*,audio/*"><div class="line" id="filmTimes"></div><p id="tentative"></p><video controls hidden id="filmPreview"></video></details>
+<form id="auditForm"><div id="auditInputs"></div><div class="line"><button class="gold" type="submit">保存审阅</button><span class="help">不修改评分和用户备注</span></div></form><p id="auditResult" role="status"></p></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
+
+let items=[],db={},marks={},rev=0,stage=location.hash==='#first'?'first':'second',tab='',visible=[],sel=new Set(),last='',history=[],pending={},saving=false,cur='',queue=[],timer,toastTimer
+const forms=['仅静态照片','仅 Live 视频','静态＋Live'],states=['保留','待定','不保留'],edits=['加入成片','增加使用','减少使用','移除']
+const mark=id=>({score:0,status:'',note:'',action:'',form:'',tags:'',role:'',inCut:'',intent:'',group:'',plan:'',outcome:'',representative:'',reason:'',reviewer:'',must:'',settlement:'',resolution:'',...marks[id]})
+const auto=m=>m.score>=3?'保留':m.score?'待定':'不保留',decision=m=>m.status||auto(m),used=x=>mark(x.id).inCut?mark(x.id).inCut==='已用':x.use.length>0,first=()=>stage==='first',candidate=x=>decision(mark(x.id))==='保留',issued=x=>!!mark(x.id).action,withForm=x=>!!mark(x.id).form
+function desc(x){let m=mark(x.id);return [m.status?'手动':'自动',decision(m)].join(' · ')}
+function toast(t){$('msg').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('msg').textContent='',2800)}
+
+let project,section='影像',active=new Set(),labels=new Set(),projectList=[],busy=false,saveError=false,tagIds=[],queued=[]
+const roles=['BGM','播报','音效','环境声','其他音频'],A=x=>x.kind==='音频',role=x=>mark(x.id).role||x.cat
+const url=path=>'/media/'+project.id+'/'+path
+const tags=id=>(mark(id).tags||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean)
+const bytes=n=>n>=1073741824?(n/1073741824).toFixed(2)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB'
+function wave(x){return '<div class="wave">'+(x.wave||[]).map(n=>'<i style="height:'+Math.max(n,3)+'%"></i>').join('')+'</div>'}
+function art(x){
+ if(A(x))return '<div class="trackart photo">'+wave(x)+'<strong>'+esc(x.name)+'</strong>'
+ return '<div class="photo">'+(x.thumb?'<img loading="lazy" decoding="async" src="'+url('thumb/'+x.id+'.jpg')+'">':'<div class="other" style="height:100%">'+esc(x.ext.slice(1).toUpperCase())+'</div>')
+}
+function audioTag(x){return '<audio controls preload="metadata" src="'+url(x.preview||x.src)+'"></audio>'}
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true)
+function category(x){return A(x)?role(x):x.cat}
+function listMeta(x){
+ let v={'原始文件名':x.name,'导入路径':x.path,'配对文件名':x.partnerName,'动态原件大小':x.partnerSize?bytes(x.partnerSize):undefined,'动态 SHA-256':x.partnerSha,'文件大小':bytes(x.size),'修改时间':x.modified,'日期来源':x.dateSource||'原始目录','时长（秒）':x.duration||'',...x.meta,'SHA-256':x.sha}
+ return '<details><summary>原始文件信息</summary><dl>'+Object.entries(v).filter(([k,q])=>q!==undefined&&q!=='').map(([k,q])=>'<dt>'+esc(k)+'</dt><dd>'+esc(q)+'</dd>').join('')+'</dl></details>'
+}
+async function api(path,b){
+ let r=await fetch(path,b===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})
+ let d=await r.json();if(!r.ok)throw Error(d.error||'操作失败');return d
+}
+async function settled(){while(saving)await new Promise(r=>setTimeout(r,50));if(Object.keys(pending).length)await flush();if(Object.keys(pending).length||saveError)throw Error('有尚未保存的更改，请先备份记录并刷新')}
+function status(t,bad=false){for(let id of ['save','ds']){$(id).textContent=t;$(id).className=bad?'warn':'good'}}
+function schedule(ms=80){status('正在保存…');clearTimeout(timer);timer=setTimeout(flush,ms)}
+async function flush(){
+ if(saving||!Object.keys(pending).length)return
+ saving=true;let changes=pending;pending={}
+ try{let res=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:project.id,changes,rev}),keepalive:JSON.stringify(changes).length<15000})
+ if(!res.ok)throw Error(res.status===409?'多窗口冲突，请先导出 JSON 再刷新':'保存失败，请检查本地服务')
+ let saved=await res.json();rev=saved.rev;audit=saved.audit;saveError=false;status('已保存 ✓')
+  if(!Object.keys(pending).length&&document.activeElement!==$('memo')){render();if(cur)choices()}
+ }catch(e){saveError=true;pending={...changes,...pending};status(e.message+' · 请导出备份',true);saving=false;return}
+ saving=false;if(Object.keys(pending).length)flush()
+}
+window.onbeforeunload=e=>{if(busy||saving||Object.keys(pending).length){flush();e.preventDefault();e.returnValue=true}}
+function change(changes,remember=true,draw=true){
+ let before={};for(let [k,v] of Object.entries(changes)){let m=mark(k);before[k]=m;marks[k]=pending[k]={...m,...v}}
+ if(remember){history.push(before);if(history.length>60)history.shift()}
+ $('undo').disabled=!history.length;schedule(draw?70:350);if(draw){catalogOpts();render()};if(cur&&draw)choices()
+}
+
+function many(fn){
+ let changes={};for(let id of sel){let patch=fn(mark(id),db[id]);if(patch)changes[id]=patch}
+ let n=Object.keys(changes).length;if(!n)return toast('所选素材不适用此操作')
+ if(Object.values(changes).some(m=>m.note?.length>4000))return alert('备注超过 4000 字，请缩短后再试。')
+ let skipped=sel.size-n;change(changes);toast('已更新 '+n+' 项'+(skipped?'，跳过 '+skipped+' 项':'')+'，可撤销')
+}
+function clear(){sel.clear();last='';tools()}
+function tools(){
+ let a=[...sel].map(id=>db[id]),n=a.length,l=a.filter(x=>x.live).length,u=a.filter(used).length
+ $('actions').hidden=!n;$('count').textContent='已选 '+n+' 项';$('none').disabled=!n;$('all').disabled=!visible.length
+ $('rate').hidden=$('manual').hidden=!first();$('request').hidden=first();$('liveBatch').disabled=!l;$('assignRole').hidden=!a.some(A);$('markUsed').hidden=first()
+ $('eligible').textContent=(first()?'':'已用 '+u+' · 未用 '+(n-u)+'　')+'可指定 Live '+l
+ for(const op of $('request').options)if(op.value)op.disabled=op.value==='加入成片'?u===n:op.value==='清除要求'?false:!u
+}
+function opt(id,title,arr){$(id).innerHTML='<option value="">'+title+'</option>'+arr.map(x=>'<option>'+esc(x)+'</option>').join('')}
+function ts(t){return fmt(t)+'.'+String(Math.round(t*100)%100).padStart(2,'0')}
+function range(x){return x.use.map(([a,b,m])=>ts(a)+' – '+ts(b)+'　'+m).join(' / ')}
+
+function selectBox(name,field,entries,value){
+ return '<label class="setting">'+name+'<select aria-label="'+name+'" data-field="'+field+'" class="'+(value?(field==='status'?'custom':'chosen'):'')+'">'+entries.map(([v,label])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'
+}
+let audit={status:'尚未对照成片',rows:{},tags:{}},filmURL='',editKey=''
+const detailOf=x=>audit.rows[x.id]||{tags:[],kind:'未登记',result:''}
+function removed(x){
+ const m=mark(x.id)
+ return m.action==='移除'||(!!m.removedIn&&!m.action&&!(m.settlement==='已按新指示调整'&&m.resolution?.trim()&&m.reviewer?.trim()))
+}
+const priority=x=>candidate(x)&&mark(x.id).score>=4&&!removed(x)
+const hasRef=()=>['旧版记录待核','整片已对照'].includes(audit.status)
+function auditLine(x){
+ const r=detailOf(x),m=mark(x.id),alert=r.problem||r.pendingAction||r.tags.some(t=>t.includes('冲突'))
+ if(!priority(x)&&!alert&&!m.plan&&!r.tags.length&&!r.result)return ''
+ return '<div class="auditLine '+(alert?'reviewWarn':'')+'">'+esc([m.must,priority(x)?'★ 重点':'',r.kind,r.result,r.tags.filter(t=>t!==r.kind&&!['高分待安排','重点画面待核对'].includes(t)).join(' · ')].filter(Boolean).join(' · '))+'</div>'
+}
+function auditTools(scope,pred){
+ const hot=scope.filter(priority)
+ $('auditState').textContent=[project?.reviewSource?.version,audit.status,project?.pendingReview?'待补 '+project.pendingReview.version:'','本区高分 '+hot.length+' 份','待处理 '+hot.filter(x=>detailOf(x).problem).length+' 份'].filter(Boolean).join('　·　')
+ const tags=first()?['高分待安排','高分排除或待定','整组无画面记录']:['重点画面待核对','重点声音待核对','高分未引用','仅声音','仅辅助画面','仅载入','短暂画面','用途待核','上版有画面本版无','新增画面','画面减少','低分例外','沿用移除','移除冲突','上轮复选待核','整组无画面记录','手动状态冲突','指令与状态冲突','形式冲突','排除冲突']
+ for(const t of tags)if(audit.tags[t]||active.has(t)||['高分待安排','重点画面待核对'].includes(t))pred[t]=x=>detailOf(x).tags.includes(t)
+ if(!first()&&!hasRef()){delete pred['高分未用'];delete pred['保留未用']}
+ if(!first()&&audit.status==='旧版记录待核'){
+   pred['旧表高分未用']=pred['高分未用'];delete pred['高分未用']
+ }
+ pred['全部有效高分']=priority
+ if(!first()&&hasRef())pred['高分画面未见']=x=>priority(x)&&detailOf(x).goal!=='声音'&&!['画面引用','仅辅助画面'].includes(detailOf(x).kind)
+}
+function selectOptions(field,caption,opts,m){
+ return '<label>'+caption+'<select name="'+field+'">'+opts.map(([v,t])=>'<option value="'+v+'" '+((m[field]||'')===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+}
+function shortField(field,title,m){
+ return '<label>'+title+'<input name="'+field+'" maxlength="180" value="'+esc(m[field])+'"></label>'
+}
+function openAudit(id){
+ const x=db[id],r=detailOf(x),m=mark(id)
+ editKey=id
+ $('auditTitle').textContent=id+'　'+x.scene
+ $('auditHint').textContent=[audit.status,r.kind,r.tags.join(' · '),r.problem,m.note].filter(Boolean).join('　/　')
+ const opt=v=>[v,v]
+ $('auditInputs').innerHTML=selectOptions('intent','保留意图',[['','默认 · '+(A(x)?'声音':'画面')],...['画面','声音','声画'].map(opt)],m)
+ +selectOptions('must','明确指定',[['','跟随选片'],['必用','必用']],m)
+ +shortField('group','同组标识',m)+shortField('plan','试排位置与用途',m)
+ +selectOptions('outcome','审阅去向',[['','待处理'],...['主画面已辨认','辅助画面已辨认','声音已满足','同组代表','经审阅舍弃','受限'].map(opt)],m)
+ +shortField('representative','代表素材编号',m)
+ +'<label class="wide">取舍依据或可辨区间<textarea maxlength="1000" name="reason">'+esc(m.reason)+'</textarea></label>'
+ +shortField('reviewer','复核人',m)
+ +(r.prior?'<p class="wide">来源　'+esc(r.prior.origin)+'　'+esc(r.prior.action)+'　'+esc(r.prior.before)+' → '+esc(r.prior.after)+' 秒　'+esc(r.prior.check)+'　'+esc(r.prior.form)+'　'+esc(r.prior.note)+'</p>'+selectOptions('settlement','上轮指令核验',[['','待核'],['复核完成','复核完成'],['已按新指示调整','已按新指示调整']],m)+shortField('resolution','复查结果或新指示',m):'')
+ $('filmTimes').innerHTML=x.use.map(([a,b,t])=>'<button type="button" data-time="'+a+'">'+ts(a)+'–'+ts(b)+' '+esc(t)+'</button>').join('')||'<small>参照版无登记区间</small>'
+ const incoming=project.pendingReview?.usage?.[id]||[]
+ $('tentative').textContent=incoming.length?'待补版区间（未合并）　'+incoming.map(([a,b,t])=>ts(a)+'–'+ts(b)+' '+t).join(' / '):''
+ $('auditResult').textContent=''
+ $('auditPanel').showModal()
+}
+$('auditPanel').onclose=()=>{$('filmPreview').pause()}
+$('auditForm').onsubmit=async e=>{
+ e.preventDefault()
+ const patch=Object.fromEntries(new FormData(e.target))
+ for(const key in patch)patch[key]=patch[key].trim()
+ change({[editKey]:patch})
+ try{await settled();const r=detailOf(db[editKey]);if(r.problem&&patch.outcome||r.pendingAction&&patch.settlement){
+ $('auditResult').textContent='记录已保存，仍待核对。'+(r.problem||'请核对上轮指令和复查依据');return}
+ $('auditPanel').close();toast('已保存审阅记录')}catch(e){$('auditResult').textContent=e.message}
+}
+function detachFilm(){
+ const v=$('filmPreview');v.pause();v.removeAttribute('src');v.load();v.hidden=true
+ if(filmURL)URL.revokeObjectURL(filmURL)
+ filmURL='';$('filmFile').value=''
+}
+$('filmFile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return
+ if(filmURL)URL.revokeObjectURL(filmURL)
+ const v=$('filmPreview');filmURL=URL.createObjectURL(f);v.src=filmURL;v.hidden=false
+ v.onloadedmetadata=()=>{const d=project.reviewSource?.duration;$('auditResult').textContent=d&&Math.abs(v.duration-d)>.25?'时长与参照版不符，请重新选择成片。':'请确认这是当前参照版，点击时间段播放。'}
+}
+$('filmTimes').onclick=e=>{
+ const t=e.target.dataset.time;if(t===undefined)return
+ const v=$('filmPreview')
+ if(!filmURL)return $('filmFile').click()
+ if(!v.readyState||+t>=v.duration||Math.abs(v.duration-(project.reviewSource?.duration||v.duration))>.25){$('auditResult').textContent='请检查成片版本和时长。';return}
+ v.currentTime=+t;v.play().catch(()=>{$('auditResult').textContent='浏览器无法播放此文件，请使用兼容副本。'})
+}
+$('pairView').onclick=()=>{
+ if(sel.size<2||sel.size>4)return toast('请勾选 2 至 4 份素材并排比较')
+ $('peers').innerHTML=[...sel].map(id=>{
+  const x=db[id];let src=url(x.preview||x.src)
+  return '<div>'+(A(x)?audioTag(x):x.video?'<video controls playsinline src="'+src+'"></video>':'<img src="'+src+'">')+'<button data-open="'+id+'">'+id+' · '+esc(x.scene)+' ★ '+mark(id).score+'</button><p>'+esc(mark(id).plan||mark(id).note)+'</p></div>'
+ }).join('')
+ $('peerPanel').showModal()
+}
+$('peers').onclick=e=>{let id=e.target.dataset.open;if(id){$('peerPanel').close();queue=[...sel];show(id)}}
+$('peerPanel').onclose=()=>{$('peers').innerHTML=''}
+
+function ui(x){
+ let m=mark(x.id),has=used(x),what=decision(m),css=what==='保留'?'yes':what==='待定'?'maybe':'no'
+ let s=''
+ if(first()){
+  s='<div class="stars"><span>我的评分　</span>'+[1,2,3,4,5].map(i=>'<button title="'+i+' 星" data-rate="'+i+'" class="'+(m.score>=i?'lit':'')+'">★</button>').join('')+'<small>'+(m.score||'未评')+'</small></div>'
+  s+=selectBox('初筛去留','status',[['','自动 · '+auto(m)],...states.map(v=>[v,'手动 · '+v])],m.status)
+ }else{
+  let kind=has?'已用 · '+[...new Set((x.use.length?x.use.map(r=>r[2].split(' ')[0]):['手动']))].join(' + '):(hasRef()?'未使用':'未登记')
+  s='<div class="metaLine"><span class="use '+(has?'used':'')+'" title="'+esc(range(x))+'">'+kind+'</span><span class="starText">'+(m.score?'★ '+m.score:'未评分')+'</span><span class="kind">'+desc(x)+'</span></div>'
+  if(has&&x.use.length)s+='<div class="times">'+(x.id===cur&&$('viewer').open?range(x).replaceAll(' / ','<br>'):'片中 '+ts(x.use[0][0])+(x.use.length>1?' 等 '+x.use.length+' 段':''))+'</div>'
+  if(m.action&&((has&&m.action==='加入成片')||(!has&&m.action!=='加入成片')))s+=selectBox('待核指令','action',[['','取消要求'],...edits.map(v=>[v,v])],m.action)
+  else s+=has?selectBox('剪辑要求','action',[['','维持原样'],...edits.slice(1).map(v=>[v,v])],m.action):'<div class="setting"><button class="want '+(m.action?'chosen':'')+'" data-add="1" aria-pressed="'+!!m.action+'">'+(m.action?'✓ 已要求加入 · 点击取消':'＋ 加入成片')+'</button></div>'
+ }
+
+ if(!first()&&x.id===cur)s+=selectBox('成片状态','inCut',[['','按项目记录'],['已用','已用'],['未用','未用']],m.inCut)
+ if(A(x))s+=selectBox('音频分类','role',[['','默认 · '+esc(x.cat)],...roles.map(v=>[v,v])],m.role)
+ if(x.live)s+=selectBox('Live 形式','form',[['','自动判断'],...forms.map(v=>[v,v])],m.form)
+ s+=auditLine(x)+'<button data-audit="'+x.id+'">安排与复核</button>'
+ return s
+}
+function card(x){
+ let m=mark(x.id)
+
+ return '<article id="c'+x.id+'" data-id="'+x.id+'" class="'+(sel.has(x.id)?'sel ':'')+(!first()&&(m.action||m.form)?'marked':'')+'">'+art(x)+'<input class="check" type="checkbox" '+(sel.has(x.id)?'checked':'')+'><span class="badge '+(x.live?'paired':'')+'">'+x.id+(x.live?' · ▶ LIVE '+x.live.toFixed(1)+'s':'')+'</span>'+(A(x)?'':'<span class="time">'+(x.video?'▶ '+fmt(x.duration):esc(x.cat))+'　'+esc(x.date)+' '+esc(x.time.slice(0,5))+'</span>')+'</div>'+(A(x)?'<div class="listen">'+audioTag(x)+'</div>':'')+'<div class="details"><div class="info"><strong title="'+esc(x.name)+'">'+esc(A(x)?role(x)+'　'+fmt(x.duration):x.scene)+'</strong><button class="editnote" data-note="1">'+(m.note?'编辑备注':'＋ 备注')+'</button></div>'+(A(x)?'':'<div class="filename" title="'+esc(x.path)+'">'+esc(x.name)+'</div>')+tags(x.id).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+ui(x)+(m.note?'<div class="note" title="'+esc(m.note)+'">'+esc(m.note)+'</div>':'')+'</div></article>'
+}
+function inSection(x,k=section){return k==='所有素材'||(k==='影像'&&['图片','视频'].includes(x.kind))||(k==='音频'&&A(x))||(k==='其他'&&x.kind==='其他')}
+function render(){
+ let nowPlaying=[...document.querySelectorAll('article audio')].find(a=>!a.paused)
+ let resume=nowPlaying?[nowPlaying.closest('article').dataset.id,nowPlaying.currentTime]:null
+ endHover()
+ let scope=items.filter(x=>inSection(x)),any=$('combine').value!=='every'
+ $('sections').innerHTML=['影像','音频','其他','所有素材'].map(k=>'<button data-section="'+k+'" class="'+(section===k?'active':'')+'">'+k+'<span>'+items.filter(x=>inSection(x,k)).length+'</span></button>').join('')+'<div class="grow"></div><small>仅本机　·　'+items.length+' 份素材</small>'
+ $('grid').classList.toggle('music',section==='音频')
+ let q=$('search').value.toLowerCase().trim().split(/\s+/),b=$('mine').value,e=$('extra').value,tf=$('typeFilter').value
+ let pred=first()?{'全部':x=>true,'保留':candidate,'待定':x=>decision(mark(x.id))==='待定','不保留':x=>decision(mark(x.id))==='不保留','未评分':x=>!mark(x.id).score,'手动指定':x=>!!mark(x.id).status,'已提取 Live':x=>!!x.live}:{'保留未用':x=>candidate(x)&&!removed(x)&&!used(x),'高分未用':x=>priority(x)&&!used(x),'成片已用':used,'调整清单':x=>issued(x)||withForm(x),'待定':x=>decision(mark(x.id))==='待定','全部保留':candidate,'全部':x=>true}
+
+ auditTools(scope,pred)
+ if(lastImport.size)pred['本次导入']=x=>lastImport.has(x.id);if(scope.some(x=>x.picked)&&!first())pred['初筛快照']=x=>x.picked
+ if(section==='音频'){delete pred['已提取 Live'];pred={...Object.fromEntries(roles.map(v=>[v,x=>role(x)===v])),...pred}}
+ if(section==='影像'){pred['照片']=x=>!x.video;pred['视频']=x=>x.video;pred['Live']=x=>x.live>0;delete pred['已提取 Live']}
+ for(let k of active)if(!pred[k])active.delete(k)
+ $('tabs').innerHTML=Object.keys(pred).map(k=>'<button data-tab="'+k+'" aria-pressed="'+(k==='全部'?!active.size:active.has(k))+'" class="'+((k==='全部'?!active.size:active.has(k))?'on':'')+'">'+k+'　'+scope.filter(pred[k]).length+'</button>').join('')
+ $('orient').hidden=$('typeFilter').hidden=['音频','其他'].includes(section)
+ $('scene').hidden=section==='音频'||section==='其他'
+ $('instruction').textContent=(first()?'3–5 星保留，1–2 星待定，未评分不保留，手动选择优先。':'可加入、增减或移除素材。')+' 标签可多选，同一组按所选规则匹配，组间取交集。'+(active.has('高分未用')&&active.has('保留未用')?' 高分未用是保留未用的子集。':'')
+ let tagList=[...new Set(scope.flatMap(x=>tags(x.id)))].sort()
+ for(let k of labels)if(!tagList.includes(k))labels.delete(k)
+ $('tagsRow').hidden=!tagList.length;$('tagsRow').innerHTML='<small>自定义标签</small>'+tagList.map(k=>'<button data-label="'+esc(k)+'" class="'+(labels.has(k)?'on':'')+'">'+esc(k)+'</button>').join('')
+ let match=(set,fn)=>!set.size||[...set][any?'some':'every'](fn)
+ visible=scope.filter(x=>{let m=mark(x.id);return match(active,k=>pred[k](x))&&match(labels,k=>tags(x.id).includes(k))&&['date','cat','scene','orient'].every(k=>!$(k).value||(k==='cat'?category(x):x[k])===$(k).value)&&(!b||(b==='未评分'?!m.score:b.includes('以上')?m.score>=4:m.score===+b[0]))&&(!e||({'有备注':!!m.note,'已用':used(x),'未用':!used(x),'已用 Live':x.use.some(y=>y[2].startsWith('Live')),'仅视频':x.kind==='视频','仅图片':x.kind==='图片','手动指定':!!m.status,'自动判断':!m.status,'有剪辑要求':!!m.action})[e]||e===m.action)&&(!tf||(tf==='所有 Live'?x.live:tf==='已指定形式'?!!m.form:tf==='自动判断'?x.live&&!m.form:m.form===tf))&&q.every(w=>[x.id,x.name,x.scene,category(x),m.note,m.tags,x.path,...Object.values(x.meta||{})].join(' ').toLowerCase().includes(w))})
+ let cmp=[(x,y)=>((x.date||'9999')+x.time).localeCompare((y.date||'9999')+y.time),(x,y)=>mark(y.id).score-mark(x.id).score,(x,y)=>y.live-x.live,(x,y)=>x.scene.localeCompare(y.scene,'zh'),(x,y)=>x.id.localeCompare(y.id),(x,y)=>(y.duration||0)-(x.duration||0)][$('sort').selectedIndex];if(cmp)visible.sort(cmp)
+ let n=first()?scope.filter(x=>mark(x.id).score).length:scope.filter(x=>issued(x)||withForm(x)).length
+ $('stats').textContent=first()?'已评分 '+n+' / '+scope.length:'调整清单 '+n+' 项'
+ $('counter').textContent=visible.length+' 项'
+ $('grid').innerHTML=visible.map(card).join('')||'<div id="empty">'+(active.has('调整清单')?'还没有调整。可在未用素材上点「加入成片」，或为 Live 指定形式。':items.length?'没有匹配项，请重置筛选。':'项目还没有素材。请点击右上角「导入素材」。')+'</div>'
+ if(resume){let track=$('c'+resume[0])?.querySelector('audio');if(track){track.currentTime=resume[1];track.play().catch(()=>{})}}
+ let ok=new Set(visible.map(x=>x.id));for(let id of sel)if(!ok.has(id))sel.delete(id);tools()
+}
+function filter(){clear();render();scrollTo(0,0)}
+
+function reset(){
+ active.clear();labels.clear();document.querySelectorAll('#filters select,#search').forEach(x=>x.value='');$('sort').selectedIndex=first()&&!items.some(priority)?0:1;$('combine').value='any'
+}
+function mode(which,preferred=''){
+ stage=which;reset();catalogOpts();if(preferred&&preferred!=='全部')active.add(preferred)
+ $('first').classList.toggle('on',first());$('second').classList.toggle('on',!first())
+ $('instruction').innerHTML=first()?'<strong>评分自动决定去留</strong>　3–5 星保留，1–2 星待定，未评分不保留。手动指定优先，选择「自动」可恢复跟随评分。':'<strong>按当前成片补选</strong>　未用可加入，已用可增加、减少或移除。Live 形式单独指定。评分和去留在初筛中修改。'
+ $('keys').textContent=first()?'1–5 评分 · A / S / D 去留 · R 自动':'A 加入或增加 · S 减少 · D 移除 · R 取消'
+ opt('extra','更多条件',first()?['手动指定','自动判断','有备注','仅视频','仅图片']:['加入成片','增加使用','减少使用','移除','已用','未用','已用 Live','有备注','仅视频','仅图片'])
+ if(['音频','其他'].includes(section))for(let o of [...$('extra').options])if(['仅视频','仅图片','已用 Live'].includes(o.value))o.remove()
+ filter()
+}
+$('first').onclick=()=>{historyMode('first')};$('second').onclick=()=>{historyMode('second')}
+function historyMode(which){window.history.replaceState(null,'',which==='first'?'#first':'#review');mode(which,which==='second'&&items.some(x=>inSection(x)&&detailOf(x).tags.includes('重点画面待核对'))?'重点画面待核对':'')}
+
+function route(){if(!project)return;let review=location.hash==='#review'||location.hash==='#used';mode(review?'second':'first',review?(location.hash==='#used'?'成片已用':audit.tags['重点画面待核对']?'重点画面待核对':''):'')}
+window.addEventListener('hashchange',route)
+function toggle(set,k){if(set.has(k))set.delete(k);else set.add(k);filter()}
+$('tabs').onclick=e=>{let k=e.target.closest('button')?.dataset.tab;if(!k)return;if(k==='全部'){active.clear();filter()}else toggle(active,k)}
+$('tagsRow').onclick=e=>{let k=e.target.dataset.label;if(k)toggle(labels,k)}
+$('combine').onchange=filter
+$('sections').onclick=e=>{let k=e.target.closest('button')?.dataset.section;if(k){section=k;mode(stage)}}
+$('filters').onchange=e=>{if(e.target.tagName==='SELECT')filter()};$('search').oninput=filter;$('sort').onchange=filter;$('size').oninput=e=>$('grid').style.setProperty('--width',e.target.value+'px')
+$('reset').onclick=()=>mode(stage)
+$('flip').onclick=()=>{sel=new Set(visible.filter(x=>!sel.has(x.id)).map(x=>x.id));render()};$('all').onclick=()=>{sel=new Set(visible.map(x=>x.id));render()};$('none').onclick=()=>{clear();render()}
+
+function bulk(id,title,values,fn){
+ opt(id,title,values);$(id).onchange=e=>{let value=e.target.value;e.target.value='';if(value)many((m,x)=>fn(value,m,x))}
+}
+bulk('rate','批量评分',['5 星','4 星','3 星','2 星','1 星','清除评分'],v=>({score:parseInt(v)||0}))
+bulk('manual','批量去留',[...states,'恢复自动'],v=>({status:v==='恢复自动'?'':v}))
+bulk('request','批量剪辑要求',[...edits,'清除要求'],(v,m,x)=>v==='清除要求'?{action:''}:(v==='加入成片')!==used(x)?{action:v}:null)
+bulk('liveBatch','批量 Live 形式',[...forms,'恢复自动判断'],(v,m,x)=>x.live?{form:v==='恢复自动判断'?'':v}:null)
+$('undo').onclick=()=>{if(history.length){clear();change(history.pop(),false);toast('已撤销上一步')}}
+$('annotate').onclick=()=>{$('hint').textContent='将保留原备注，并为 '+sel.size+' 项追加以下内容。';$('text').value='';$('batch').showModal()}
+$('cancel').onclick=()=>$('batch').close();$('apply').onclick=()=>{let t=$('text').value.trim();if(t){many(m=>({note:[m.note,t].filter(Boolean).join('\n')}));$('batch').close()}}
+
+function clickChoice(t,id){if(t.dataset.audit)return openAudit(id);let m=mark(id);if(t.dataset.add&&!first())change({[id]:{action:m.action?'':'加入成片'}});if(t.dataset.rate&&first())change({[id]:{score:m.score===+t.dataset.rate?0:+t.dataset.rate}})}
+
+function setField(e){let k=e.target.dataset.field;if(k){let id=e.target.closest('article')?.dataset.id||cur;change({[id]:{[k]:e.target.value}})}}
+$('grid').onchange=setField;$('choice').onchange=setField
+$('grid').onclick=e=>{let t=e.target,c=t.closest('article');if(!c)return;let id=c.dataset.id
+ if(t.type==='checkbox'){let ids=visible.map(x=>x.id),a=ids.indexOf(last),b=ids.indexOf(id);for(let k of e.shiftKey&&a>=0?ids.slice(Math.min(a,b),Math.max(a,b)+1):[id]){t.checked?sel.add(k):sel.delete(k);let el=$('c'+k);el.classList.toggle('sel',t.checked);el.querySelector('input').checked=t.checked}last=id;tools();return}
+ if(t.closest('.photo')||t.dataset.note){queue=visible.map(x=>x.id);show(id);if(t.dataset.note)$('memo').focus()}else clickChoice(t,id)}
+function choices(){$('choice').innerHTML=ui(db[cur])}
+let hoverTimer,activeCard=null;
+function endHover(){clearTimeout(hoverTimer);if(activeCard){const vid=activeCard.querySelector('video');if(vid){vid.pause();vid.removeAttribute('src');vid.load();vid.remove()}activeCard=null}}
+$('grid').addEventListener('mouseover',e=>{
+ const cell=e.target.closest('.photo');if(!cell||cell===activeCard)return;endHover();
+ const x=db[cell.closest('article').dataset.id];if(!x.live)return;
+ activeCard=cell;hoverTimer=setTimeout(()=>{if(!cell.isConnected||!cell.matches(':hover')||cur)return;
+ const player=document.createElement('video');player.className='hoverclip';player.muted=true;player.loop=true;player.playsInline=true;player.src=url('live_h264/'+x.id+'.mp4');cell.append(player);player.play().catch(()=>{})},220)
+})
+$('grid').addEventListener('mouseout',e=>{if(activeCard&&!activeCard.contains(e.relatedTarget))endHover()})
+$('compare').onclick=()=>{
+ const x=db[cur],st=$('stage');if(st.classList.contains('duo')){switchLive(false);return}
+ st.classList.add('duo');st.innerHTML='<figure><img src="'+url(x.preview||x.src)+'"><figcaption>'+cur+'　原图</figcaption></figure><figure><video muted controls loop playsinline autoplay src="'+url("live_h264/"+cur+".mp4")+'"></video><figcaption>'+cur+'　LIVE · '+x.live.toFixed(2)+' 秒</figcaption></figure>';
+ $('compare').textContent='退出对照';$('swap').textContent='单看动态';$('stamp').hidden=false
+}
+function resetPair(){$('stage').classList.remove('duo');$('compare').textContent='同屏对照'}
+function switchLive(play){resetPair();
+ let x=db[cur];$('stage').innerHTML=play?'<video controls autoplay playsinline loop src="'+url("live_h264/"+cur+".mp4")+'"></video>':'<img src="'+url(x.preview||x.src)+'">';
+ if(!play)$('stage').firstChild.onclick=function(){this.classList.toggle('zoom')};
+ $('swap').textContent=play?'看静态图':'播放 Live';$('stamp').hidden=!play
+}
+$('swap').onclick=()=>switchLive($('stage').classList.contains('duo')||!$('stage').querySelector('video'))
+function show(id){if(!id)return;document.querySelectorAll('audio').forEach(a=>a.pause());endHover();resetPair();cur=id;let x=db[id],i=queue.indexOf(id);$('index').textContent=(i+1)+' / '+queue.length;$('prev').disabled=!i;$('next').disabled=i===queue.length-1
+
+ let media=url(x.preview||x.src)
+ $('stage').innerHTML=A(x)?'<div class="player"><h2>'+esc(x.name)+'</h2>'+wave(x)+audioTag(x)+'</div>':x.video?'<video controls playsinline preload="metadata" src="'+media+'"></video>':x.kind==='图片'&&x.thumb?'<img onclick="this.classList.toggle(\'zoom\')" src="'+media+'">':'<div class="player"><h2>'+esc(x.name)+'</h2><p>此格式保留原件，可下载后用对应软件打开。</p></div>'
+ $('meta').innerHTML='<small>'+id+'　'+esc(x.date)+' '+esc(x.time)+'</small><h2>'+esc(A(x)?role(x):x.scene)+'</h2><p class="ai">'+(x.w?x.w+' × '+x.h+' · ':'')+bytes(x.size)+'</p><p>'+esc(x.name)+'</p>'+(x.warning?'<p class="warn">'+esc(x.warning)+'</p>':'')+listMeta(x)
+ const stem=id+'_'+x.name.replace(/\.[^.]+$/,'');$('pairname').textContent=x.name+'　＋　'+(x.partnerName||'内嵌动态视频');$('still').href=url(x.src);$('still').download=x.name;$('avc').download=stem+'.mp4';$('hevc').download=x.partnerName||stem+'_原始动态.mp4';$('liveTools').style.display=x.live?'flex':'none';$('avc').href=url('live_h264/'+id+'.mp4');$('hevc').href=url('live/'+id+'.mp4');$('swap').textContent='播放 Live';$('memo').value=mark(id).note;$('stamp').hidden=!x.video&&!A(x);$('path').textContent=(x.w?x.w+' × '+x.h+'　':'')+(x.size/1048576).toFixed(1)+' MB　'+x.path+(x.links?.length?'　旧选片记录：'+x.links.join(' / '):'');$('original').href=url(x.src)
+ $('original').download=x.name;$('original').textContent='下载原件';if(!$('viewer').open)$('viewer').showModal();choices();$('close').focus();$('stage').scrollTop=0}
+$('choice').onclick=e=>clickChoice(e.target,cur);$('close').onclick=()=>$('viewer').close();$('viewer').onclose=()=>{cur='';$('stage').innerHTML='';flush();render()}
+$('prev').onclick=()=>show(queue[queue.indexOf(cur)-1]);$('next').onclick=()=>show(queue[queue.indexOf(cur)+1])
+$('memo').onfocus=()=>{$('memo').dataset.fresh='1'}
+$('memo').oninput=()=>{change({[cur]:{note:$('memo').value}},$('memo').dataset.fresh==='1',false);$('memo').dataset.fresh='0'}
+$('stamp').onclick=()=>{let f=$('memo');f.focus();f.setRangeText((db[cur].live?'Live '+$('stage').querySelector('video,audio').currentTime.toFixed(2)+'s':fmt($('stage').querySelector('video,audio').currentTime))+' ',f.selectionStart,f.selectionEnd,'end');f.oninput()}
+
+document.onkeydown=e=>{if(!cur||$('auditPanel').open||$('tagPanel').open||e.target.matches('textarea,input,video,select,audio')||e.ctrlKey||e.metaKey)return;let k=e.key.toLowerCase();if(k==='arrowleft')$('prev').click();if(k==='arrowright')$('next').click()
+ if(first()&&/^[0-5]$/.test(k))change({[cur]:{score:+k}})
+ let v=(first()?{a:'保留',s:'待定',d:'不保留',r:''}:used(db[cur])?{a:'增加使用',s:'减少使用',d:'移除',r:''}:{a:'加入成片',r:''})[k]
+ if(v!==undefined)change({[cur]:{[first()?'status':'action']:v}})}
+function download(name,data){let u=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const catalogOpts=()=>{for(let [k,t] of Object.entries({date:'日期',cat:'分类',scene:'场景',orient:'方向'})){
+ let prev=$(k).value,values=[...new Set(items.filter(x=>inSection(x)).map(x=>k==='cat'?category(x):x[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh'))
+ opt(k,t,values);if(values.includes(prev))$(k).value=prev
+}}
+bulk('markUsed','批量成片状态',['已用','未用','按项目记录'],v=>({inCut:v==='按项目记录'?'':v}))
+bulk('assignRole','批量音频分类',roles,(v,m,x)=>A(x)?{role:v}:null)
+opt('mine','我的评分',['未评分','5 星','4 星及以上','4 星','3 星','2 星','1 星'])
+opt('typeFilter','Live 形式',['所有 Live','已指定形式','自动判断',...forms])
+$('role').innerHTML=roles.map(v=>'<option>'+v+'</option>').join('')
+function tagOpen(ids){
+ tagIds=ids;$('tagInfo').textContent='共 '+ids.length+' 项 · 现有标签：'+([...new Set(ids.flatMap(tags))].join('、')||'无')
+ $('tagText').value='';$('tagPanel').showModal()
+}
+$('tagone').onclick=()=>tagOpen([cur]);$('tagmany').onclick=()=>tagOpen([...sel])
+function tagCommit(add){
+ let input=$('tagText').value.split(/[,，]/).map(t=>t.trim()).filter(Boolean)
+ if(!input.length)return
+ let changes={}
+ for(const k of tagIds){let old=tags(k),next=(add?[...new Set([...old,...input])]:old.filter(t=>!input.includes(t))).join('，');if(next.length>600)return alert('标签过长');changes[k]={tags:next}}
+ $('tagPanel').close();change(changes);toast('已更新 '+tagIds.length+' 项的标签')
+}
+$('appendTag').onclick=()=>tagCommit(true);$('removeTag').onclick=()=>tagCommit(false)
+document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>{if(!busy)el.closest('dialog').close()})
+document.querySelectorAll('dialog.panel').forEach(el=>el.oncancel=e=>{if(busy)e.preventDefault()})
+function block(v){busy=v;document.querySelectorAll('.panel button,.panel input,.panel select').forEach(x=>{if(x.id!=='cancelImport')x.disabled=v});$('start').disabled=v||!queued.length}
+async function loadProject(id,landing){
+ await settled()
+ const [d,ls]=await Promise.all([api('/state/'+id),api('/projects')])
+ detachFilm();audit=d._audit;delete d._audit;lastImport.clear();project=d;items=d.items;marks=d.marks;rev=d.rev;db=Object.fromEntries(items.map(x=>[x.id,x]));projectList=ls
+ history=[];$('undo').disabled=true;$('projects').innerHTML=ls.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');$('projects').value=id
+ try{localStorage.setItem('pickroom.active',id)}catch{}
+ section=landing||'影像'
+ if(!landing&&items.length&&!items.some(x=>inSection(x)))section=items.some(A)?'音频':'其他'
+ const reviewMode=!landing&&location.hash!=='#first'&&(['#review','#used'].includes(location.hash)||items.some(x=>x.use.length)||d.pendingReview||d.reviewSource)
+ const present=tag=>items.some(x=>inSection(x)&&detailOf(x).tags.includes(tag))
+ mode(reviewMode?'second':'first',!reviewMode?'':location.hash==='#used'?'成片已用':present('重点画面待核对')?'重点画面待核对':present('上轮复选待核')?'上轮复选待核':'')
+ status('本机自动保存');document.title=project.name+' · 素材选片室 v1.4'
+}
+$('projects').onchange=async e=>{try{await loadProject(e.target.value)}catch(err){$('projects').value=project.id;toast(err.message)}}
+$('manage').onclick=()=>{$('pname').value='';$('pname').placeholder='输入新项目名称';$('projectInfo').textContent='当前项目：'+(project?.name||'未创建')+'　·　'+items.length+' 份素材';$('rename').hidden=!project;$('projectError').textContent='';$('projectPanel').showModal()}
+async function manage(create){
+ try{
+  let name=$('pname').value.trim();if(!name)throw Error('请填写项目名称')
+  await settled();let d=await api(create?'/create':'/rename',{id:project?.id,name,rev})
+  $('projectPanel').close();await loadProject(create?d.id:project.id)
+  if(create){historyMode('first');$('add').click()}
+ }catch(e){$('projectError').textContent=e.message}
+}
+$('create').onclick=()=>manage(true);$('rename').onclick=()=>manage(false)
+function chooseFiles(list){
+ queued=[...list].filter(f=>f.name!=='.DS_Store'&&f.name!=='Thumbs.db')
+ $('importCount').textContent='已选 '+queued.length+' 个文件　·　'+bytes(queued.reduce((s,f)=>s+f.size,0))
+ $('progressBar').value=0;$('start').disabled=!queued.length;$('log').textContent=''
+}
+$('add').onclick=()=>{if(!project)return $('manage').click();$('destination').textContent='导入到「'+project.name+'」';chooseFiles([]);$('importPanel').showModal()}
+$('filesBtn').onclick=()=>$('files').click();$('dirBtn').onclick=()=>$('folder').click()
+for(let id of ['files','folder'])$(id).onchange=e=>{chooseFiles(e.target.files);e.target.value=''}
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
+$('drop').ondragleave=()=>$('drop').classList.remove('over')
+$('drop').ondrop=async e=>{e.preventDefault();$('drop').classList.remove('over');if(busy)return
+ const entries=[...e.dataTransfer.items].map(x=>x.webkitGetAsEntry?.()).filter(Boolean)
+ if(!entries.length)return chooseFiles(e.dataTransfer.files)
+ let files=[]
+ async function collect(entry){if(entry.isFile){let f=await new Promise((r,j)=>entry.file(r,j));f.relative=entry.fullPath.slice(1);files.push(f)}
+ else{let rd=entry.createReader();for(;;){let group=await new Promise((r,j)=>rd.readEntries(r,j));if(!group.length)break;for(let child of group)await collect(child)}}}
+ try{for(let en of entries)await collect(en);chooseFiles(files)}catch(err){$('log').textContent=err.message}
+}
+function filepath(f){return f.webkitRelativePath||f.relative||f.name}
+function groups(fs){
+ if(!$('pair').checked)return fs.map(f=>[f])
+ let groups=new Map(),paired=new Map(),skip=new Set()
+ for(let f of fs){let key=filepath(f).replace(/\.[^.]+$/,'').toLowerCase();if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f)}
+ for(let a of groups.values()){
+ let imgs=a.filter(f=>/\.(jpg|jpeg|heic|heif|png|avif)$/i.test(f.name)),vid=a.filter(f=>/\.(mov|mp4)$/i.test(f.name))
+ if(imgs.length===1&&vid.length===1){paired.set(imgs[0],vid[0]);skip.add(vid[0])}}
+ return fs.filter(f=>!skip.has(f)).map(f=>[f,paired.get(f)])
+}
+async function upload(f,endpoint='/upload'){
+ let r=await fetch(endpoint,{method:'POST',body:f,headers:{'Content-Type':'application/octet-stream'}})
+ let d=await r.json();if(!r.ok)throw Error(d.error||'文件写入失败');return d
+}
+let stop=false
+$('cancelImport').onclick=()=>{stop=true;$('cancelImport').textContent='正在完成已开始的文件…'}
+$('start').onclick=async()=>{
+ if(!queued.length||busy)return
+ let jobs=groups(queued),i=0,n=0,add=0,dup=0,live=0,errors=[],ids=[]
+ try{
+  await settled();block(true);stop=false;$('cancelImport').hidden=false;$('cancelImport').textContent='完成当前文件后停止';$('progressBar').max=jobs.length
+  async function worker(){
+   while(i<jobs.length&&!stop){
+    const [f,pair]=jobs[i++]
+    try{
+     let a=await upload(f),b=pair?await upload(pair):null
+     const d=await api('/import',{id:project.id,file:a.file,name:filepath(f),pair:b?.file,partnerName:pair?.name,modified:new Date(f.lastModified).toISOString(),role:$('role').value})
+     if(d.duplicate)dup++;else{add++;ids.push(d.id);if(d.live||d.paired)live++}
+     if(d.warning)errors.push(f.name+' · '+d.warning)
+    }catch(err){errors.push(f.name+' · '+err.message)}
+    $('progressBar').value=++n;$('importCount').textContent=n+' / '+jobs.length+' 组　导入 '+add+'　跳过重复 '+dup+'　Live '+live
+    $('log').textContent=errors.join('\n')
+   }
+  }
+  await Promise.all(Array.from({length:3},worker));let dest=ids.length?'所有素材':section
+  await loadProject(project.id,dest)
+  if(ids.length){window.history.replaceState(null,'','#first');lastImport=new Set(ids);active.add('本次导入');filter()}
+  $('log').textContent=(stop?'已停止，已导入的文件已保存。':'处理完成。')+' 关闭此窗口查看。\n'+errors.join('\n')
+  queued=[]
+ }catch(e){$('log').textContent=e.message}
+ finally{block(false);$('cancelImport').hidden=true}
+}
+let lastImport=new Set()
+function records(){return {format:'Pickroom/1',created:new Date().toISOString(),project:{...project,items,marks,rev}}}
+$('export').onclick=()=>{
+ $('scope').textContent=(project?.name||'未创建')+'　·　全项目 '+items.length+' 份　·　原件约 '+bytes(items.reduce((n,x)=>n+x.size,0))
+ $('range').innerHTML='<option value="visible">当前筛选 · '+visible.length+' 项</option><option value="all">全部素材 · '+items.length+' 项</option><option value="selected" '+(!sel.size?'disabled':'')+'>仅勾选 · '+sel.size+' 项</option>'
+ $('range').value=sel.size?'selected':visible.length?'visible':'all'
+ for(let key of ['csv','out','archive','range'])$(key).disabled=!project
+ $('backupStatus').textContent='';$('exportPanel').showModal()
+}
+$('csv').onclick=()=>{
+ if(!project)return
+ let rows=$('range').value==='all'?items:$('range').value==='selected'?items.filter(x=>sel.has(x.id)):visible
+ let data=[['编号','名称','分区','分类','日期','时间','原路径','字节数','宽','高','时长秒','Live秒数','评分','生效去留','手动去留','自定义标签','备注','成片状态','用片区间','复选要求','Live形式','原始元数据','项目内原件','SHA256','修改时间','日期来源','配对原名','动态原件字节数','动态原件','动态预览','动态SHA256','对照状态','保留意图','组别','安排','引用方式','审阅去向','代表编号','依据','复核人','待核问题','上轮指令','复核结果'],...rows.map(x=>{let m=mark(x.id);return [x.id,x.name,x.kind,role(x),x.date,x.time,x.path,x.size,x.w,x.h,x.duration||'',x.live||'',m.score||'',decision(m),m.status,m.tags,m.note,used(x)?'已用':hasRef()?'未用':'未登记',range(x),m.action,x.live?m.form||'自动判断':'',JSON.stringify(x.meta||{}),x.src,x.sha,x.modified,x.dateSource,x.partnerName,x.partnerSize,x.live?'live/'+x.id+'.mp4':'',x.live?'live_h264/'+x.id+'.mp4':'',x.partnerSha,audit.status,detailOf(x).goal,m.group,m.plan,detailOf(x).kind,detailOf(x).result,m.representative,m.reason,m.reviewer,detailOf(x).problem,detailOf(x).prior?.action,m.resolution]})]
+ download(project.name+'-'+$('range').selectedOptions[0].textContent+'.csv','\ufeff'+data.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'))
+}
+$('out').onclick=()=>{if(project)download(project.name+'-全部记录.json',JSON.stringify(records(),null,2))}
+$('archive').onclick=async()=>{
+ if(!project)return
+ let status=$('backupStatus')
+ try{await settled();block(true);status.textContent='正在准备备份…'
+ let {token}=await api('/archive',{id:project.id})
+ for(;;){let a=await api('/job/'+token);if(a.status==='error')throw Error(a.error)
+ if(a.status==='ok'){status.innerHTML='已保存到本机 backups 目录 · <a download href="/backup/'+token+'">另存 ZIP</a><br>'+esc(a.file);break}
+ status.textContent='打包中 '+a.done+' / '+a.total+'，请保持服务运行';await new Promise(r=>setTimeout(r,550))}
+ }catch(e){status.textContent=e.message}finally{block(false)}
+}
+$('restore').onclick=()=>$('restoreFile').click()
+$('restoreFile').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f)return
+ try{await settled();block(true);$('backupStatus').textContent='正在校验文件并创建副本…';let d=await upload(f,'/restore')
+ await loadProject(d.id);$('exportPanel').close();toast('已恢复到独立项目，原项目未修改')
+ }catch(err){$('backupStatus').textContent=err.message}finally{block(false)}
+}
+let delivered,deliveryToken
+function deliveryItems(key){
+ if(key==='selected')return items.filter(x=>sel.has(x.id))
+ if(key==='visible')return visible
+ return items.filter(x=>{const a=mark(x.id).action
+  if(key==='add')return a==='加入成片'
+  if(removed(x))return false
+  if(key==='cut')return used(x)||a==='加入成片'
+  return candidate(x)||['增加使用','减少使用','加入成片'].includes(a)})
+}
+function estimateDelivery(){
+ let key=$('deliveryRange').value,arr=deliveryItems(key),n=0,l=0,direct=0,masked=0,counts={},size=0
+ for(let x of arr){
+  let f=x.live?(mark(x.id).form||$('autoForm').value):''
+  if(x.live&&mark(x.id).form)direct++
+  if(f!=='仅 Live 视频'){n++;counts[x.kind]=(counts[x.kind]||0)+1;size+=x.size-(x.live&&!x.partnerName?x.partnerSize||0:0);if(x.deliveryStill)masked++}
+  if(f&&f!=='仅静态照片'){l++;size+=x.partnerSize||0}
+ }
+ $('deliveryRule').textContent={final:'全部分区中保留或明确要求加入、增加、减少的素材，排除要求移除的素材。',cut:'包含当前成片已用和明确要求加入的素材，排除要求移除的素材。',add:'只导出本次要求加入成片的素材。',selected:'严格按勾选导出，忽略去留和移除标记。',visible:'导出当前分区筛选出的所有素材，忽略去留和移除标记。'}[key]
+ const included=new Set(arr.map(x=>x.id)),gap=items.filter(x=>priority(x)&&!included.has(x.id))
+ const blocked=arr.some(x=>mark(x.id).status==='不保留'||removed(x)||x.deliveryStill&&x.live&&(mark(x.id).form||$('autoForm').value)!=='仅静态照片')
+ $('deliveryGap').textContent=(gap.length?'本范围未包含 '+gap.length+' 份有效高分　'+gap.slice(0,10).map(x=>x.id).join('、')+(gap.length>10?'…':'')+'。完整重剪优先用「最终入选」。':'本范围已包含全部有效高分。')+(blocked?' 有手动排除、移除项或未遮挡的动态原件，请调整范围或形式。':'')
+ $('deliveryCount').textContent=arr.length+' 项素材 → '+(n+l)+' 个媒体文件　约 '+bytes(size)
+ $('deliveryTypes').textContent=[...Object.entries(counts).map(([k,v])=>k+' '+v),'Live 视频 '+l].join('　·　')
+ $('deliverySpecial').textContent='已按单项指定处理 '+direct+' 项 Live'+(masked?'。其中 '+masked+' 张静态照片使用已遮挡副本。':'。')
+ $('deliverStart').disabled=!arr.length||blocked;$('deliveryOpen').hidden=true;$('deliveryBar').hidden=true;$('deliveryStatus').textContent=''
+}
+$('goHand').onclick=()=>{$('exportPanel').close();$('hand').click()}
+$('hand').onclick=()=>{
+ if(!project||!items.length)return toast('请先导入素材')
+ $('deliveryProject').textContent=project.name+'　·　项目共 '+items.length+' 项'
+ $('deliveryRange').innerHTML=Object.entries({final:'最终入选',cut:'成片＋复选',add:'复选新增',selected:'仅勾选',visible:'当前筛选'}).map(([k,v])=>{let n=deliveryItems(k).length;return '<option value="'+k+'" '+(!n?'disabled':'')+'>'+v+' · '+n+' 项</option>'}).join('')
+ $('deliveryRange').value=sel.size?'selected':deliveryItems('final').length?'final':deliveryItems('cut').length?'cut':'visible'
+ estimateDelivery();$('deliverPanel').showModal()
+}
+$('deliveryRange').onchange=$('autoForm').onchange=estimateDelivery
+$('deliverStart').onclick=async()=>{
+ if(busy)return
+ let status=$('deliveryStatus'),bar=$('deliveryBar'),mode=$('deliveryRange').value
+ try{
+  block(true);$('deliveryOpen').hidden=true;bar.hidden=false;bar.removeAttribute('value');status.textContent='正在核对选片记录…';await settled()
+  let ids=['selected','visible'].includes(mode)?deliveryItems(mode).map(x=>x.id):[]
+  let {token}=await api('/deliver',{id:project.id,rev,mode,ids,automatic:$('autoForm').value})
+  for(;;){
+   let a=await api('/job/'+token)
+   if(a.status==='error')throw Error(a.error)
+   if(a.total){bar.max=a.total;bar.value=a.done}
+   if(a.status==='ok'){
+    delivered=a.path;deliveryToken=token;status.className='good';status.textContent='已导出 '+a.count+' 项素材，共 '+a.total+' 个媒体文件。\n'+a.path;$('deliveryOpen').hidden=false;break
+   }
+   status.textContent='正在复制并校验 '+a.done+' / '+a.total+'，请保持本机服务运行。'
+   await new Promise(r=>setTimeout(r,420))
+  }
+ }catch(e){status.className='warn';status.textContent='导出失败 · '+e.message;bar.hidden=true}
+ finally{block(false)}
+}
+$('reveal').onclick=async()=>{try{await api('/reveal',{id:project.id,token:deliveryToken})}catch{toast('请复制路径在本机打开')}}
+$('copyPath').onclick=async()=>{try{await navigator.clipboard.writeText(delivered);$('copyPath').textContent='已复制';setTimeout(()=>$('copyPath').textContent='复制路径',1600)}catch{$('deliveryStatus').textContent=delivered}}
+async function main(){
+ projectList=await api('/projects')
+ if(!projectList.length){$('projects').innerHTML='<option>暂无项目</option>';$('grid').innerHTML='<div id="empty"><h2>创建第一个项目</h2><p>在项目管理中新建项目，或从「清单与备份」恢复已有 ZIP。</p></div>';$('manage').click();status('尚无项目');return}
+ let key='';try{key=localStorage.getItem('pickroom.active')}catch{};let id=projectList.find(x=>x.id===key)?.id||projectList[0].id
+ await loadProject(id)
+}
+main().catch(e=>status('打开失败 · '+e.message,true))
+</script></html>
